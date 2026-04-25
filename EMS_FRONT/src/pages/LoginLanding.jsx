@@ -1,5 +1,5 @@
 import LoginLeftSide from '../components/LoginLeftSide';
-import {ShieldIcon, UserIcon, ArrowRightIcon} from 'lucide-react';
+import {ShieldIcon, UserIcon, ArrowRightIcon, BriefcaseIcon} from 'lucide-react';
 import {Link} from 'react-router-dom';
 const LoginLanding = () => {
   const portalOptions = [
@@ -8,6 +8,12 @@ const LoginLanding = () => {
       title: 'Admin Portal',
       description: 'Manage employees, departments, payroll, and system configurations',
       icon: ShieldIcon,
+    },
+    {
+      to: '/login/manager',
+      title: 'Manager Portal',
+      description: 'Oversee your team, approve leaves, and view attendance reports',
+      icon: BriefcaseIcon,
     },
     {
       to: '/login/employee',
@@ -56,8 +62,14 @@ const LoginLanding = () => {
               </Link>
             ))}
           </div>
+          {/* Register link */}
+          <p className="mt-6 text-center text-sm text-slate-500">
+            New user?{' '}
+            <Link to="/register" className="text-indigo-600 hover:underline font-medium">Create an account</Link>
+          </p>
+
           {/* Footer  */}
-          <div className="mt-12 text-center md:text-left text-sm text-slate-400">
+          <div className="mt-6 text-center md:text-left text-sm text-slate-400">
             <p>
               {' '}
               ©
